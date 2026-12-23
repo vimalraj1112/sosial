@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { divisions, services } from "@/data/services";
-import { media } from "@/data/media";
 import { buildMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -31,12 +31,12 @@ const headline: TypewriterPart[][] = [
 
 const divisionVisuals = [
   {
-    src: media.studio.src,
-    alt: "Illustrative studio composition in cloud, ink and violet tones",
+    src: "/assets/images/team-collaboration.jpg",
+    alt: "Marketing team planning a campaign together in the office",
   },
   {
-    src: media.hero.fallbackImage,
-    alt: "Abstract aperture artwork representing production and a camera lens",
+    src: "/assets/images/production-camera.jpg",
+    alt: "Professional cinema camera with lens and microphone on a tripod",
   },
 ];
 
@@ -181,8 +181,17 @@ export default function ServicesPage() {
                         key={service.slug}
                         {...reveal("up")}
                         href={`/services/${service.slug}`}
-                        className="group flex h-full flex-col justify-between gap-7 rounded-card border-2 border-ink bg-card p-5 text-ink shadow-hard-xs transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-hard sm:p-6"
+                        className="group flex h-full flex-col justify-between gap-5 overflow-hidden rounded-card border-2 border-ink bg-card p-5 text-ink shadow-hard-xs transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-hard sm:p-6"
                       >
+                        <div className="relative -mx-5 -mt-5 aspect-[16/9] overflow-hidden border-b-2 border-ink sm:-mx-6 sm:-mt-6">
+                          <Image
+                            src={service.photo}
+                            alt=""
+                            fill
+                            sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          />
+                        </div>
                         <div className="flex items-start justify-between gap-4">
                           <span className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-ink/15 bg-paper">
                             <ServiceIcon name={service.icon} className="h-5 w-5 text-coral" />

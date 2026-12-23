@@ -20,6 +20,9 @@ export const metadata: Metadata = buildMetadata({
   path: "/",
 });
 
+/** "Check us independently" section: hidden for now. Set to true to show it again. */
+const showAiVerify = false;
+
 export default function HomePage() {
   return (
     <>
@@ -31,7 +34,7 @@ export default function HomePage() {
       <WhatWeMake />
       <MidCta />
       <WaysOfWorking />
-      <AiVerifySection />
+      {showAiVerify ? <AiVerifySection /> : null}
       <FaqSection />
       <BookingSection />
       <FinalEnquiry />

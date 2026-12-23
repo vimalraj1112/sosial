@@ -28,8 +28,8 @@ export const articles: Article[] = [
     category: "Social Media",
     date: "2026-10-28",
     readingTime: "5 min read",
-    image: "/assets/images/insight-strategy.svg",
-    imageAlt: "Geometric grid artwork in cloud, ink, violet and soft violet",
+    image: "/assets/images/insights/social-media-plan.jpg",
+    imageAlt: "Weekly social media content calendar planned on a whiteboard",
     author: "SOSIAL",
     featured: true,
     content: [
@@ -74,6 +74,62 @@ export const articles: Article[] = [
     ],
   },
   {
+    slug: "podcast-production-for-brands",
+    title: "Podcast production: how a brand podcast builds trust",
+    excerpt:
+      "A well-produced podcast gives your audience time with your expertise. Here is how to plan, record and repurpose a show that grows your brand.",
+    category: "Video",
+    date: "2026-10-12",
+    readingTime: "6 min read",
+    image: "/assets/images/insights/podcast-production.jpg",
+    imageAlt: "Two people recording a podcast with professional microphones and headphones",
+    author: "SOSIAL",
+    content: [
+      {
+        type: "p",
+        text: "Few formats let people spend thirty minutes with your ideas the way a podcast does. For founders, experts and growing brands, a podcast builds familiarity and trust long before someone decides to get in touch.",
+      },
+      { type: "h2", text: "Start with a clear idea for the show" },
+      {
+        type: "p",
+        text: "Before any equipment is set up, decide who the show is for and what they will get from every episode. A focused idea makes it easier to choose guests, plan topics and stay consistent.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Audience: the specific people you want to reach",
+          "Promise: what listeners learn or gain from each episode",
+          "Format: solo, interview or panel, and a realistic episode length",
+          "Schedule: a release rhythm you can keep up for months",
+        ],
+      },
+      { type: "h2", text: "Production quality shapes how you are seen" },
+      {
+        type: "p",
+        text: "Listeners forgive a simple set, but not poor sound. Good microphones, a treated room, proper lighting and a multi-camera setup make your show look and sound professional, and give you better footage to work with afterwards.",
+      },
+      { type: "h2", text: "Plan the episode, not just the recording" },
+      {
+        type: "p",
+        text: "A short outline with key questions and talking points keeps conversations natural while making sure every episode delivers real value. Briefing guests in advance helps them arrive prepared and relaxed.",
+      },
+      { type: "h2", text: "One episode, many pieces of content" },
+      {
+        type: "p",
+        text: "The real strength of a video podcast is everything you can create from it. A single recording can become a full YouTube episode, several Reels and Shorts, audiogram clips, quote graphics and a written article.",
+      },
+      {
+        type: "quote",
+        text: "Record once, publish everywhere. A podcast is the most efficient source of content a brand can have.",
+      },
+      { type: "h2", text: "Measure what the show is doing for you" },
+      {
+        type: "p",
+        text: "Look beyond download counts. Watch how long people listen, which clips perform on social media and how often the podcast comes up in enquiries. These signals show whether the show is building the trust it was made for.",
+      },
+    ],
+  },
+  {
     slug: "google-ads-or-meta-ads",
     title: "Google Ads or Meta Ads: which one fits your goal?",
     excerpt:
@@ -81,8 +137,8 @@ export const articles: Article[] = [
     category: "Advertising",
     date: "2026-10-14",
     readingTime: "5 min read",
-    image: "/assets/images/insight-measurement.svg",
-    imageAlt: "Abstract measurement artwork in violet and ink",
+    image: "/assets/images/insights/google-or-meta.jpg",
+    imageAlt: "Marketer reviewing campaign results on a laptop",
     author: "SOSIAL",
     content: [
       {
@@ -131,8 +187,8 @@ export const articles: Article[] = [
     category: "Branding",
     date: "2026-09-30",
     readingTime: "4 min read",
-    image: "/assets/images/insight-brand.svg",
-    imageAlt: "Layered brand artwork in violet and cloud",
+    image: "/assets/images/insights/personal-branding-founder.jpg",
+    imageAlt: "Confident founder in a suit seated at a table in a modern office",
     author: "SOSIAL",
     content: [
       {
@@ -173,8 +229,8 @@ export const articles: Article[] = [
     category: "Video",
     date: "2026-09-16",
     readingTime: "4 min read",
-    image: "/assets/images/insight-video.svg",
-    imageAlt: "Abstract video frame artwork in violet and ink",
+    image: "/assets/images/insights/reels.jpg",
+    imageAlt: "Creator filming a short video under red studio light",
     author: "SOSIAL",
     content: [
       {
@@ -216,8 +272,8 @@ export const articles: Article[] = [
     category: "Websites",
     date: "2026-09-02",
     readingTime: "5 min read",
-    image: "/assets/images/insight-creative.svg",
-    imageAlt: "Creative layout artwork in cloud and violet",
+    image: "/assets/images/insights/website.jpg",
+    imageAlt: "Modern website displayed on a tablet",
     author: "SOSIAL",
     content: [
       {
@@ -258,8 +314,8 @@ export const articles: Article[] = [
     category: "Analytics",
     date: "2026-08-19",
     readingTime: "5 min read",
-    image: "/assets/images/insight-measurement.svg",
-    imageAlt: "Abstract measurement artwork in violet and ink",
+    image: "/assets/images/insights/marketing-numbers.jpg",
+    imageAlt: "Marketing performance charts on a laptop screen",
     author: "SOSIAL",
     content: [
       {

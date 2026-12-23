@@ -196,7 +196,7 @@ export default function AboutPage() {
                     0{index + 1}
                   </span>
                   <span className="text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-ink/35">
-                    {division.serviceSlugs.length} services
+                    {division.serviceSlugs.length + (division.offerings?.length ?? 0)} services
                   </span>
                 </div>
                 <h3 className="mt-6 font-display text-[1.55rem] font-semibold leading-tight tracking-[-0.03em]">
@@ -216,6 +216,16 @@ export default function AboutPage() {
                         </Link>
                       </li>
                     ))}
+                  {division.offerings?.map((offering) => (
+                    <li key={offering}>
+                      <Link
+                        href={`/services/${division.serviceSlugs[0]}`}
+                        className="inline-flex rounded-full border border-ink/20 bg-paper px-3 py-1.5 text-[0.66rem] font-medium text-ink/65 transition-colors"
+                      >
+                        {offering}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
                 <div className="mt-auto pt-7">
                   <Link

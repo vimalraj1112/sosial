@@ -10,20 +10,20 @@ export const faqs: Faq[] = [
     a: "Startups, local businesses, growing brands and professionals across India who want to grow online. If we are not the right fit for you, we will tell you honestly.",
   },
   {
-    q: "Do you work monthly or per project?",
-    a: "Both. Social media and ads usually run monthly. Websites, videos and branding are usually one-time projects. Everything is agreed in writing before we start.",
+    q: "How soon can we expect to see results?",
+    a: "It depends on the service. Ad campaigns start giving useful data within the first few weeks, while social media growth and personal branding build steadily over a few months. We set realistic milestones at the start, so you always know what progress should look like.",
   },
   {
-    q: "How much does it cost?",
-    a: "It depends on what you need. After a short chat, we send a clear proposal with the scope, timeline and cost. No hidden charges.",
+    q: "How involved do we need to be?",
+    a: "Your input matters most at the beginning, when we learn about your business, goals and audience. After that, we handle the planning and execution, and you simply review and approve the work. A single point of contact keeps everything quick and simple.",
   },
   {
-    q: "Do you guarantee results?",
-    a: "No honest agency can guarantee sales or followers. What we do promise is quality work, clear reporting and a plan that keeps improving.",
+    q: "How will we know how our marketing is performing?",
+    a: "You receive clear, regular reports that show what we did, how it performed and what we will improve next. We focus on the numbers that matter to your business, explained in plain language, not jargon.",
   },
   {
     q: "What happens after I contact you?",
-    a: "We understand your needs, ask a few questions and share a written plan with scope, timeline and cost. There is no obligation to go ahead.",
+    a: "We understand your needs, ask a few questions and share a written plan with the scope and timeline. There is no obligation to go ahead.",
   },
 ];
 

@@ -1,66 +1,61 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Camera,
   Clapperboard,
+  Megaphone,
   MessagesSquare,
   Mic,
   MonitorSmartphone,
-  TrendingUp,
+  Search,
   User,
-  Film,
 } from "lucide-react";
 import { brand } from "@/data/brand";
 import { reveal } from "@/components/ui/Reveal";
+import { LoopScroller } from "@/components/motion/LoopScroller";
 
 const items = [
   {
     title: "Reels & Shorts",
     ask: "a Reels and Shorts project",
     icon: Clapperboard,
-    gradient: "bg-gradient-to-br from-[#8221FC] to-[#2A0F66]",
+    photo: "/assets/images/make/reels-shorts.jpg",
   },
   {
-    title: "Brand films",
-    ask: "a brand film",
-    icon: Film,
-    gradient: "bg-gradient-to-br from-[#373743] to-[#14141C]",
-  },
-  {
-    title: "Websites",
-    ask: "a website",
-    icon: MonitorSmartphone,
-    gradient: "bg-gradient-to-br from-[#6A1BD0] to-[#B58CFD]",
-  },
-  {
-    title: "Paid ads",
-    ask: "ads",
-    icon: TrendingUp,
-    gradient: "bg-gradient-to-br from-[#8221FC] to-[#2A0F66]",
-  },
-  {
-    title: "Podcasts",
-    ask: "a podcast shoot and editing",
-    icon: Mic,
-    gradient: "bg-gradient-to-br from-[#373743] to-[#14141C]",
-  },
-  {
-    title: "Photography",
-    ask: "a photography project",
-    icon: Camera,
-    gradient: "bg-gradient-to-br from-[#6A1BD0] to-[#B58CFD]",
-  },
-  {
-    title: "Social content",
-    ask: "social media content",
+    title: "Social Media Management",
+    ask: "social media management",
     icon: MessagesSquare,
-    gradient: "bg-gradient-to-br from-[#8221FC] to-[#2A0F66]",
+    photo: "/assets/images/make/social-media.jpg",
+  },
+  {
+    title: "Design & Development",
+    ask: "website design and development",
+    icon: MonitorSmartphone,
+    photo: "/assets/images/make/design-development.jpg",
+  },
+  {
+    title: "Google Ads",
+    ask: "Google Ads",
+    icon: Search,
+    photo: "/assets/images/make/google-ads.jpg",
+  },
+  {
+    title: "Meta Ads",
+    ask: "Meta Ads",
+    icon: Megaphone,
+    photo: "/assets/images/make/meta-ads.jpg",
+  },
+  {
+    title: "Podcast Production",
+    ask: "podcast production",
+    icon: Mic,
+    photo: "/assets/images/make/podcast.jpg",
   },
   {
     title: "Personal Branding",
     ask: "personal branding",
     icon: User,
-    gradient: "bg-gradient-to-br from-[#373743] to-[#14141C]",
+    photo: "/assets/images/make/personal-branding.jpg",
   },
 ] as const;
 
@@ -70,7 +65,7 @@ function tileHref(ask: string) {
   )}`;
 }
 
-function Tile({ item, duplicate }: { item: (typeof items)[number]; duplicate?: boolean }) {
+function Tile({ item }: { item: (typeof items)[number] }) {
   const Icon = item.icon;
   return (
     <li className="shrink-0">
@@ -78,16 +73,23 @@ function Tile({ item, duplicate }: { item: (typeof items)[number]; duplicate?: b
         href={tileHref(item.ask)}
         target="_blank"
         rel="noopener noreferrer"
-        tabIndex={duplicate ? -1 : undefined}
         aria-label={`Ask about ${item.title} on WhatsApp`}
-        className={`group relative flex h-[16.5rem] w-[14.5rem] flex-col overflow-hidden rounded-[1.35rem] p-5 text-white shadow-[0_20px_44px_-26px_rgba(20,20,28,0.6)] transition-transform duration-300 hover:-translate-y-1 sm:h-[18rem] sm:w-[16rem] ${item.gradient}`}
+        className="group relative isolate flex h-[16.5rem] w-[14.5rem] flex-col overflow-hidden rounded-[1.35rem] bg-night p-5 text-white shadow-[0_20px_44px_-26px_rgba(20,20,28,0.6)] transition-transform duration-300 hover:-translate-y-1 sm:h-[18rem] sm:w-[16rem]"
       >
+        <Image
+          src={item.photo}
+          alt=""
+          fill
+          sizes="(min-width: 640px) 16rem, 14.5rem"
+          draggable={false}
+          className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-8 -top-9 h-52 w-16 skew-x-[-24deg] bg-white/15 transition-transform duration-500 group-hover:-translate-x-6"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/55 to-night/10"
         />
 
-        <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10">
+        <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-night/40 backdrop-blur-sm">
           <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
         </span>
 
@@ -95,7 +97,7 @@ function Tile({ item, duplicate }: { item: (typeof items)[number]; duplicate?: b
           <h3 className="font-display text-[1.35rem] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[1.45rem]">
             {item.title}
           </h3>
-          <span className="mt-2.5 inline-flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-white/70">
+          <span className="mt-2.5 inline-flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-white/75">
             Ask about this
             <ArrowUpRight
               aria-hidden="true"
@@ -146,19 +148,16 @@ export function WhatWeMake() {
         </div>
       </div>
 
-      <div {...reveal("right")} className="mask-fade-x no-scrollbar mt-9 overflow-x-auto sm:mt-12">
-        <div className="marquee-track flex w-max [animation-duration:52s]">
-          <ul className="flex shrink-0 gap-3.5 pr-3.5 sm:gap-4 sm:pr-4">
-            {items.map((item) => (
-              <Tile key={item.title} item={item} />
-            ))}
-          </ul>
-          <ul className="flex shrink-0 gap-3.5 pr-3.5 sm:gap-4 sm:pr-4" aria-hidden="true">
-            {items.map((item) => (
-              <Tile key={`${item.title}-duplicate`} item={item} duplicate />
-            ))}
-          </ul>
-        </div>
+      <div {...reveal("right")} className="mt-9 sm:mt-12">
+        <LoopScroller
+          speed={62}
+          className="mask-fade-x"
+          listClassName="flex shrink-0 gap-3.5 pr-3.5 sm:gap-4 sm:pr-4"
+        >
+          {items.map((item) => (
+            <Tile key={item.title} item={item} />
+          ))}
+        </LoopScroller>
       </div>
     </section>
   );

@@ -21,8 +21,12 @@ export const media = {
     src: "/assets/images/search-ads.svg",
     alt: "Illustrative analytics dashboard with campaign performance charts",
   },
+  team: {
+    src: "/assets/images/team-strategy.jpg",
+    alt: "Team member presenting a plan on a whiteboard to colleagues",
+  },
   contact: {
-    src: "/assets/images/contact.svg",
-    alt: "Illustrative contact artwork with connected points and coordinate rings",
+    src: "/assets/images/planning-board.jpg",
+    alt: "Project plan mapped out with sticky notes on a board",
   },
 } as const;

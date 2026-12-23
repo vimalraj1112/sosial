@@ -161,9 +161,6 @@ export default async function InsightPage({ params }: InsightPageProps) {
                   priority
                 />
               </div>
-              <p className="mt-3 text-[0.7rem] leading-relaxed text-paper/35">
-                Illustrative editorial artwork.
-              </p>
             </div>
           </div>
         </div>

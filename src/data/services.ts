@@ -35,6 +35,8 @@ export type Division = {
   shortName: string;
   summary: string;
   serviceSlugs: string[];
+  /** Extra things the division makes, shown as chips next to the services. */
+  offerings?: string[];
 };
 
 export const divisions: Division[] = [
@@ -61,6 +63,14 @@ export const divisions: Division[] = [
     summary:
       "Video shoots and editing, from planning to the final cut.",
     serviceSlugs: ["video-production"],
+    offerings: [
+      "Podcast Production & Shoots",
+      "Social Media Reels",
+      "Long-form & Short-form Videos",
+      "Outdoor & Indoor Shoots",
+      "Promotional Shoots & Editing",
+      "Testimonials",
+    ],
   },
 ];
 
@@ -68,15 +78,15 @@ export const services: Service[] = [
   {
     slug: "social-media",
     name: "Social Media Marketing & Management",
-    shortName: "Social Media",
+    shortName: "Social Media Management",
     tagline: "Show up consistently, with content that has a purpose.",
     summary:
       "Strategy, content calendars, posts, Reels and community management for Instagram, Facebook, LinkedIn and YouTube, so your brand stays active and recognisable.",
     division: "digital",
     icon: "MessagesSquare",
-    image: "/assets/images/social-campaign.svg",
-    imageAlt: "Abstract social media content cards in violet, ink and cloud tones",
-    photo: "/assets/images/services/social-media.jpg",
+    image: "/assets/images/services/social-media-management.jpg",
+    imageAlt: "Marketer managing social media accounts on a laptop and a phone",
+    photo: "/assets/images/services/social-media-management.jpg",
     problem:
       "Most businesses know they should be on social media, but posting becomes a weekly scramble. Without a plan, content feels random, the brand looks different from post to post, and it is hard to tell what is actually working.",
     problemPoints: [
@@ -109,11 +119,19 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Which platforms do you manage?",
-        a: "Instagram, Facebook, LinkedIn and YouTube. We recommend the ones that suit your audience, rather than trying to be everywhere at once.",
+        a: "Instagram, Facebook, LinkedIn, YouTube and X. We focus on the platforms where your audience is most active, rather than spreading your brand thin across every channel.",
       },
       {
         q: "Do you create the content as well?",
-        a: "Yes. We plan, design, write and edit the content, and we can also shoot photos and videos when needed. You review everything before it goes live.",
+        a: "Yes. Strategy, copywriting, design, Reels and photography are all handled in-house. Nothing is published without your approval.",
+      },
+      {
+        q: "How often will you post for us?",
+        a: "Posting frequency is planned around your goals and your audience. We share a monthly content calendar in advance, so you always know what is going out and when.",
+      },
+      {
+        q: "Do you manage comments and messages?",
+        a: "Yes. Community management can be included, so comments and messages get timely, on-brand replies and genuine enquiries reach you quickly.",
       },
     ],
   },
@@ -126,9 +144,9 @@ export const services: Service[] = [
       "Pay per click campaigns on Google, Facebook, Instagram and LinkedIn, set up around a clear goal with tracking that shows where every rupee goes.",
     division: "digital",
     icon: "TrendingUp",
-    image: "/assets/images/work-orbit.svg",
-    imageAlt: "Dark orbital artwork representing connected paid media channels",
-    photo: "/assets/images/services/paid-advertising-billboard.jpg",
+    image: "/assets/images/services/ppc-performance.jpg",
+    imageAlt: "Ad performance dashboard showing click-through rate and conversion figures",
+    photo: "/assets/images/services/ppc-performance.jpg",
     problem:
       "Ads can bring in customers quickly, but they can also burn through a budget with little to show for it. Boosted posts, unclear goals and missing tracking make it hard to know whether the money is working.",
     problemPoints: [
@@ -160,12 +178,20 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        q: "Is the ad budget included in your fee?",
-        a: "No. Your ad spend is paid directly to the platform. Our fee covers planning, setup, management and reporting, and both are agreed in writing.",
+        q: "Which advertising platforms do you work with?",
+        a: "Google Ads, Meta (Facebook and Instagram), YouTube and LinkedIn. We recommend the mix of platforms that best reaches your customers.",
       },
       {
-        q: "Do you guarantee results?",
-        a: "No honest agency can guarantee leads or sales from ads. We commit to a careful setup, regular improvements and clear, honest reporting.",
+        q: "How soon can our campaigns go live?",
+        a: "Once we have account access and approved creatives, campaigns are usually live within a few working days, after tracking has been tested end to end.",
+      },
+      {
+        q: "How do you measure campaign performance?",
+        a: "We set up conversion tracking from day one and report on the results that matter to your business, such as leads, enquiries, sales and conversion rates, explained in plain language.",
+      },
+      {
+        q: "Will we own our ad accounts and data?",
+        a: "Yes. Campaigns run in accounts owned by your business, so your data, audiences and campaign history always stay with you.",
       },
     ],
   },
@@ -178,9 +204,9 @@ export const services: Service[] = [
       "Positioning, profiles, photography and content for founders, professionals and creators who want to be recognised and trusted in their field.",
     division: "digital",
     icon: "UserRound",
-    image: "/assets/images/branding-system.svg",
-    imageAlt: "Layered violet, ink and cloud wave bands representing a personal brand system",
-    photo: "/assets/images/services/personal-branding-suit.jpg",
+    image: "/assets/images/services/personal-branding-cards.jpg",
+    imageAlt: "Premium black business cards on a marble surface",
+    photo: "/assets/images/services/personal-branding-cards.jpg",
     problem:
       "People buy from people. Founders and professionals are often the best thing about their business, yet their online presence is quiet, inconsistent or says very little about what they actually do.",
     problemPoints: [
@@ -217,22 +243,30 @@ export const services: Service[] = [
       },
       {
         q: "Do I have to be on camera?",
-        a: "Not necessarily. We plan formats around what you are comfortable with, from written posts and photos to short videos.",
+        a: "Not necessarily. We plan formats around what you are comfortable with, from written posts and professional photos to short videos and podcasts.",
+      },
+      {
+        q: "Will the content sound like me?",
+        a: "Yes. We start by learning your story, your opinions and your tone of voice, and you review every piece before it is published.",
+      },
+      {
+        q: "How long does it take to build a personal brand?",
+        a: "Your positioning and profiles can be refreshed within a few weeks. Real authority is built through consistent, valuable content over the following months, and we plan for both.",
       },
     ],
   },
   {
     slug: "web-design",
     name: "Website Design & Development",
-    shortName: "Website Development",
+    shortName: "Design & Development",
     tagline: "A website that explains your business and brings in enquiries.",
     summary:
       "Business websites and landing pages designed around a clear message, easy navigation and simple ways to get in touch, built to work well on every phone.",
     division: "digital",
     icon: "MonitorSmartphone",
-    image: "/assets/images/web-experience.svg",
-    imageAlt: "Browser window illustration showing a clean website layout",
-    photo: "/assets/images/services/web-design.jpg",
+    image: "/assets/images/services/design-development.jpg",
+    imageAlt: "Website design system open on a desktop screen in a bright studio",
+    photo: "/assets/images/services/design-development.jpg",
     problem:
       "Your website is often the first serious look someone takes at your business. If it is slow, confusing or hard to use on a phone, visitors leave before they ever get in touch.",
     problemPoints: [
@@ -264,12 +298,20 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        q: "What platforms do you build on?",
-        a: "We choose what fits the job, such as WordPress, Shopify or a custom build. We explain the options before you decide.",
+        q: "Which technologies do you build with?",
+        a: "We build modern websites with Next.js, React and Node.js, written in TypeScript and styled with Tailwind CSS. This modern stack gives you a faster, more secure and more reliable website than traditional page builders.",
       },
       {
-        q: "Can you update our existing website?",
-        a: "Yes. We can redesign an existing site or improve specific pages. Ongoing support can be agreed as a separate scope.",
+        q: "Will our website be fast and mobile friendly?",
+        a: "Yes. Every site is fully responsive across phones, tablets and desktops, optimised for Core Web Vitals and deployed on global platforms such as Vercel, so pages load quickly everywhere.",
+      },
+      {
+        q: "Can we update the content ourselves?",
+        a: "Yes. We can connect a headless CMS such as Sanity or Strapi, so your team can edit text, images and blog posts without touching any code.",
+      },
+      {
+        q: "Can you rebuild our existing website?",
+        a: "Yes. We can rebuild your current site on a modern stack or improve specific pages, carrying over your content and keeping your existing links working.",
       },
     ],
   },
@@ -282,9 +324,9 @@ export const services: Service[] = [
       "Search, Performance Max and YouTube campaigns that put your business in front of people actively searching for what you offer.",
     division: "digital",
     icon: "Search",
-    image: "/assets/images/search-ads.svg",
-    imageAlt: "Analytics dashboard artwork representing search advertising",
-    photo: "/assets/images/services/google-ads.jpg",
+    image: "/assets/images/services/google-ads-search.jpg",
+    imageAlt: "Google search page open on a computer screen",
+    photo: "/assets/images/services/google-ads-search.jpg",
     problem:
       "Google Ads works best when someone already has a need. But broad keywords, weak ads and missing tracking can spend your budget on clicks that never turn into customers.",
     problemPoints: [
@@ -316,12 +358,20 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        q: "How much should we spend on Google Ads?",
-        a: "It depends on your goals, your industry and how competitive your searches are. We recommend a starting budget after understanding your business.",
+        q: "Which Google Ads campaigns do you run?",
+        a: "Search, Performance Max, Display, YouTube and Shopping campaigns. We choose the campaign types that match your goals and where your customers are searching.",
       },
       {
-        q: "Do you guarantee results?",
-        a: "No. We do not guarantee leads or sales. We commit to a careful setup, regular improvements and honest reporting.",
+        q: "How quickly can we expect enquiries?",
+        a: "Search campaigns can start bringing enquiries within days of launch. The first few weeks are used to learn from real data and refine keywords, ads and targeting.",
+      },
+      {
+        q: "How do you track the results?",
+        a: "We set up conversion tracking with Google Analytics 4 and Google Tag Manager, covering calls, form submissions and WhatsApp clicks, so every result can be traced back to the campaign.",
+      },
+      {
+        q: "Do we keep ownership of the account?",
+        a: "Yes. Your Google Ads account belongs to your business, along with all its data and history.",
       },
     ],
   },
@@ -334,9 +384,9 @@ export const services: Service[] = [
       "Facebook and Instagram campaigns with scroll-stopping creative, the right audiences and a clear next step that turns attention into enquiries.",
     division: "digital",
     icon: "Megaphone",
-    image: "/assets/images/content-system.svg",
-    imageAlt: "Abstract content cards representing social advertising",
-    photo: "/assets/images/services/meta-ads.jpg",
+    image: "/assets/images/services/meta-ads-instagram.jpg",
+    imageAlt: "Instagram profile open on a phone beside a plant",
+    photo: "/assets/images/services/meta-ads-instagram.jpg",
     problem:
       "On Facebook and Instagram, people are scrolling, not searching. Your ad has a second to earn attention. Boosted posts and the same tired creative running for months rarely reach the right people.",
     problemPoints: [
@@ -369,11 +419,19 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Do you create the ads as well as run them?",
-        a: "Yes. Strategy, design, video and campaign management are all done under one roof, so the ads and the targeting are planned together.",
+        a: "Yes. Strategy, design, video and campaign management are all done under one roof, so the creative and the targeting are planned together.",
       },
       {
-        q: "Do you guarantee results?",
-        a: "No. We do not guarantee leads or sales. We commit to strong creative, a careful setup and honest reporting.",
+        q: "Where will our ads appear?",
+        a: "Across Facebook and Instagram feeds, Stories and Reels, as well as Messenger. We can also run click-to-WhatsApp campaigns that start conversations directly with customers.",
+      },
+      {
+        q: "How do you reach the right audience?",
+        a: "We combine interest and behaviour targeting with lookalike audiences and retargeting of people who have already visited your website or engaged with your content.",
+      },
+      {
+        q: "How do you track the results?",
+        a: "We set up the Meta Pixel and Conversions API correctly, then report on leads, messages and sales, so you can see exactly what each campaign delivers.",
       },
     ],
   },
@@ -386,9 +444,9 @@ export const services: Service[] = [
       "Brand films, Reels, corporate and product videos, podcasts and more, planned, shot and edited for the platforms they will be seen on.",
     division: "production",
     icon: "Video",
-    image: "/assets/images/video-frame.svg",
-    imageAlt: "Cinematic frame artwork with a violet orbital motif",
-    photo: "/assets/images/services/video-production-camera.jpg",
+    image: "/assets/images/services/video-production-set.jpg",
+    imageAlt: "Video production desk with cinema cameras, lenses and monitors",
+    photo: "/assets/images/services/video-production-set.jpg",
     problem:
       "A great-looking video can still go unwatched if it was not planned for where it will be seen. Long videos with slow openings, no captions and the wrong format end up sitting unused.",
     problemPoints: [
@@ -423,12 +481,20 @@ export const services: Service[] = [
     ],
     faqs: [
       {
+        q: "What types of videos do you produce?",
+        a: "Brand films, Reels and Shorts, long-form YouTube videos, podcasts, client testimonials, and promotional and ad films, shot indoors or outdoors.",
+      },
+      {
         q: "Can you edit footage we already have?",
-        a: "Yes. We can turn your existing footage into Reels, ads or a brand film, and suggest any extra shots that would help.",
+        a: "Yes. We can turn your existing footage into Reels, ads or a brand film, and suggest any extra shots that would strengthen the final piece.",
       },
       {
         q: "Do you shoot on location?",
-        a: "Yes. We shoot indoors and outdoors, in a studio or at your location. Locations and shoot days are agreed before work begins.",
+        a: "Yes. We shoot in our studio or at your location, indoors and outdoors. Locations, shot lists and shoot days are planned and agreed before work begins.",
+      },
+      {
+        q: "How long does a video project take?",
+        a: "Short-form edits are usually delivered within a few days. Larger productions follow a clear timeline agreed at the planning stage, covering pre-production, the shoot and post-production.",
       },
     ],
   },
@@ -441,9 +507,9 @@ export const services: Service[] = [
       "Audience, competitor and market research, plus analytics and simple reports that show what is working and what to do next.",
     division: "digital",
     icon: "ChartColumn",
-    image: "/assets/images/insight-measurement.svg",
-    imageAlt: "Measurement artwork representing marketing analytics",
-    photo: "/assets/images/services/marketing-research.jpg",
+    image: "/assets/images/services/research-analytics.jpg",
+    imageAlt: "Marketing data and analytics charts",
+    photo: "/assets/images/services/research-analytics.jpg",
     problem:
       "Many marketing decisions are made on gut feeling, and many reports are full of numbers nobody acts on. Without research before and clear measurement after, it is hard to know where to spend next.",
     problemPoints: [
@@ -477,6 +543,14 @@ export const services: Service[] = [
       {
         q: "Can you review our current analytics?",
         a: "Yes. We check what is being tracked today, fix the gaps and set up reporting your team can actually use.",
+      },
+      {
+        q: "Which tools do you use?",
+        a: "Google Analytics 4, Google Tag Manager, Looker Studio, Meta Business Suite and Microsoft Clarity, chosen to suit your business and the platforms you use.",
+      },
+      {
+        q: "How often will we receive reports?",
+        a: "You receive a clear monthly report with a review call as standard, and live dashboards can be set up so you can check performance at any time.",
       },
       {
         q: "What do you need from us to get started?",

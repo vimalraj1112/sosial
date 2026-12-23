@@ -46,8 +46,8 @@ export function WaysOfWorking() {
 
               <Visual
                 reveal="mask-left"
-                src={media.studio.src}
-                alt={media.studio.alt}
+                src={media.team.src}
+                alt={media.team.alt}
                 className="media-frame mt-8 hidden aspect-[16/10] w-full shadow-hard-sm lg:block"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
