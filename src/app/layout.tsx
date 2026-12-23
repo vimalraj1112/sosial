@@ -12,6 +12,7 @@ import { SplashIntro } from "@/components/layout/SplashIntro";
 import { SiteCursor } from "@/components/ui/SiteCursor";
 import { RevealController } from "@/components/motion/RevealController";
 import { SectionRail } from "@/components/motion/SectionRail";
+import { jsonLdHtml, organizationId, websiteId } from "@/lib/schema";
 
 const bodyFont = Inter({
   subsets: ["latin"],
@@ -33,9 +34,9 @@ const displayFont = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const defaultTitle = "SOSIAL: Digital marketing, content and video production";
+const defaultTitle = "SOSIAL: Digital Marketing, Ads & Video Production Agency in India";
 const defaultDescription =
-  "SOSIAL is one creative partner for digital marketing, content and video production. Marketing with clarity. Creative with purpose. Execution you can count on.";
+  "SOSIAL is a digital marketing agency in India for social media management, Google and Meta Ads, personal branding, websites, video and podcast production.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -47,15 +48,25 @@ export const metadata: Metadata = {
   applicationName: "SOSIAL",
   keywords: [
     "digital marketing agency India",
-    "social media marketing",
-    "performance marketing",
-    "personal branding",
-    "website development",
-    "Google Ads",
-    "Meta Ads",
-    "video production",
-    "video editing",
+    "social media management",
+    "social media marketing agency",
+    "pay per click advertising",
+    "Google Ads agency",
+    "Meta Ads agency",
+    "personal branding agency",
+    "website design and development",
+    "Next.js website development",
+    "video production company",
+    "video editing services",
+    "podcast production",
+    "Reels and Shorts production",
+    "marketing research and analytics",
   ],
+  authors: [{ name: "SOSIAL", url: siteUrl }],
+  creator: "SOSIAL",
+  publisher: "SOSIAL",
+  category: "Marketing",
+  formatDetection: { telephone: true, email: true, address: false },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -63,13 +74,13 @@ export const metadata: Metadata = {
     siteName: "SOSIAL",
     title: defaultTitle,
     description: defaultDescription,
-    images: [{ url: "/assets/brand/og.png", width: 1200, height: 630, alt: "SOSIAL" }],
+    locale: "en_IN",
+    // Share image comes from app/opengraph-image.tsx (and the page-specific ones).
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
-    images: ["/assets/brand/og.png"],
   },
   icons: {
     icon: [
@@ -81,6 +92,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   // Google Search Console ownership tag. Set GOOGLE_SITE_VERIFICATION in Vercel
   // to the code from Search Console (HTML tag method).
@@ -97,10 +115,23 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": websiteId,
+  name: "SOSIAL",
+  alternateName: "Sosial Solutions",
+  url: siteUrl,
+  inLanguage: "en-IN",
+  publisher: { "@id": organizationId },
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": organizationId,
   name: "SOSIAL",
+  alternateName: "Sosial Solutions",
   description: brand.shortDescription,
   url: siteUrl,
   email: brand.email,
@@ -114,7 +145,18 @@ const jsonLd = {
   },
   areaServed: "India",
   sameAs: socialProfiles.map((profile) => profile.href).filter((href) => href.startsWith("http") && !href.includes("wa.me")),
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: brand.phoneHref,
+    email: brand.email,
+    areaServed: "IN",
+    availableLanguage: ["English"],
+  },
   knowsAbout: [
+    "Social media management",
+    "Podcast production",
+    "Reels and short-form video",
     "Social media marketing",
     "Pay per click advertising",
     "Performance marketing",
@@ -158,10 +200,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RevealController />
         <SectionRail />
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(websiteJsonLd)} />
       </body>
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>

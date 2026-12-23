@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { siteUrl } from "@/data/brand";
 import { articleBySlug, articles, formatDate, type ArticleBlock } from "@/data/insights";
 import { buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema, jsonLdHtml, organizationId } from "@/lib/schema";
 import { ArticleCard } from "@/components/insights/ArticleCard";
 import { HeroBackdrop } from "@/components/media/HeroBackdrop";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
     title: article.title,
     description: article.excerpt,
     path: `/insights/${article.slug}`,
-    image: article.image,
+    type: "article",
   });
 }
 
@@ -84,7 +85,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: article.title,
     description: article.excerpt,
     datePublished: article.date,
@@ -96,9 +97,15 @@ export default async function InsightPage({ params }: InsightPageProps) {
     },
     publisher: {
       "@type": "Organization",
+      "@id": organizationId,
       name: "SOSIAL",
       url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/assets/brand/sosial-app-icon.png`,
+      },
     },
+    inLanguage: "en-IN",
     image: `${siteUrl}${article.image}`,
     mainEntityOfPage: `${siteUrl}/insights/${article.slug}`,
     articleSection: article.category,
@@ -265,7 +272,17 @@ export default async function InsightPage({ params }: InsightPageProps) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={jsonLdHtml(jsonLd)}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdHtml(
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/insights" },
+            { name: article.title, path: `/insights/${article.slug}` },
+          ]),
+        )}
       />
     </>
   );

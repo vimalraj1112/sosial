@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { faqSchema, jsonLdHtml } from "@/lib/schema";
+import { faqs } from "@/data/faqs";
 import { Hero } from "@/components/sections/Hero";
 import { PlatformStrip } from "@/components/sections/PlatformStrip";
 import { IntroSection } from "@/components/sections/IntroSection";
@@ -14,9 +16,9 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalEnquiry } from "@/components/sections/FinalEnquiry";
 
 export const metadata: Metadata = buildMetadata({
-  title: "SOSIAL: Digital marketing, content and video production",
+  title: "SOSIAL: Digital Marketing, Ads & Video Production Agency in India",
   description:
-    "SOSIAL is one creative partner for digital marketing, content and video production. Marketing with clarity. Creative with purpose. Execution you can count on.",
+    "SOSIAL is a digital marketing agency in India for social media management, Google and Meta Ads, personal branding, websites, video and podcast production.",
   path: "/",
 });
 
@@ -38,6 +40,7 @@ export default function HomePage() {
       <FaqSection />
       <BookingSection />
       <FinalEnquiry />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faqSchema(faqs))} />
     </>
   );
 }

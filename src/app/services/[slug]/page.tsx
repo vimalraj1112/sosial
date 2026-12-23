@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { siteUrl } from "@/data/brand";
 import { divisions, serviceBySlug, services } from "@/data/services";
 import { buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, jsonLdHtml, organizationId } from "@/lib/schema";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -39,7 +40,6 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     title: service.name,
     description: service.summary,
     path: `/services/${service.slug}`,
-    image: service.image,
   });
 }
 
@@ -61,16 +61,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
     serviceType: service.name,
     description: service.summary,
     url: `${siteUrl}/services/${service.slug}`,
+    image: `${siteUrl}${service.photo}`,
     provider: {
       "@type": "ProfessionalService",
+      "@id": organizationId,
       name: "SOSIAL",
       url: siteUrl,
-      email: "sosial.solutions@gmail.com",
-      telephone: "+91 91104 80590",
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: "IN",
-      },
     },
     areaServed: "India",
     category: division?.shortName ?? "Marketing services",
@@ -354,7 +350,18 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={jsonLdHtml(jsonLd)}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faqSchema(service.faqs))} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdHtml(
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: service.name, path: `/services/${service.slug}` },
+          ]),
+        )}
       />
     </>
   );

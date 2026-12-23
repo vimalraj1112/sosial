@@ -9,6 +9,7 @@ export const metadata: Metadata = buildMetadata({
     "An interim terms notice covering the SOSIAL preview site, its illustrative concept portfolio and project enquiries.",
   path: "/terms",
   noIndex: true,
+  image: "/opengraph-image",
 });
 
 export default function TermsPage() {

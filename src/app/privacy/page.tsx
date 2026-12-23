@@ -9,6 +9,7 @@ export const metadata: Metadata = buildMetadata({
     "An interim privacy notice explaining what SOSIAL collects through the project enquiry form and how it is used.",
   path: "/privacy",
   noIndex: true,
+  image: "/opengraph-image",
 });
 
 export default function PrivacyPage() {
